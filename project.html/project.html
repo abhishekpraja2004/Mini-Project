@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Road Accident Detection — Enhanced Dashboard</title>
+  <style>
+    :root{
+      --bg:#f2f0fa;
+      --card:#ffffff;
+      --muted:#7a728f;
+      --accent:#5a2ec7; /* Royal Purple */
+      --accent2:#c59d32; /* Gold */
+      --danger:#d62828;
+      --glass: rgba(255,255,255,0.55);
+      --shadow: 0 10px 28px rgba(40,20,90,0.15);
+      --radius:18px;
+      font-family:"Inter", sans-serif: "Inter", sans-serif;
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+
+    body{
+      background: linear-gradient(180deg,var(--bg),#e8eef8);
+      padding:30px;
+      color:#102030;
+    }
+
+    /* Smooth animations */
+    .fade{animation: fadeIn 0.7s ease forwards;opacity:0}
+    @keyframes fadeIn{to{opacity:1}}
+
+    .container{max-width:1250px;margin:auto}
+
+    header{
+      display:flex;justify-content:space-between;align-items:center;margin-bottom:25px;
+    }
+
+    .brand{display:flex;gap:14px;align-items:center}
+    .logo{width:60px;height:60px;border-radius:14px;background:linear-gradient(135deg,var(--accent),var(--accent2));display:flex;align-items:center;justify-content:center;color:white;font-weight:800;font-size:20px;box-shadow:var(--shadow);}
+    h1{font-size:22px}
+    .lead{font-size:14px;color:var(--muted);margin-top:3px}
+
+    .actions{display:flex;gap:10px}
+    .btn{
+      padding:10px 14px;border-radius:12px;border:1px solid #d6e2f5;background:var(--card);cursor:pointer;font-size:14px;font-weight:600;box-shadow:var(--shadow);transition:0.3s;
+    }
+    .btn:hover{transform:translateY(-2px)}
+    .btn.primary{background:linear-gradient(90deg,var(--accent),var(--accent2));color:white;border:none}
+
+    main{display:grid;grid-template-columns:1fr 400px;gap:20px}
+
+    .card{
+      background:var(--card);
+      padding:18px;border-radius:var(--radius);box-shadow:var(--shadow);
+      transition:0.3s;
+    }
+    .card:hover{transform:translateY(-3px)}
+
+    .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+    .card h3{font-size:14px;color:var(--muted)}
+    .stat{font-size:24px;font-weight:800;margin-top:8px;}
+    .stat.small{font-size:13px;color:var(--muted);font-weight:600;margin-top:5px}
+
+    /* Map */
+    .map-card{height:350px;display:flex;align-items:center;justify-content:center;background:linear-gradient(180deg,#e8f1ff,#ffffff);border-radius:var(--radius);}
+    .map-placeholder{width:93%;height:90%;border-radius:12px;border:2px dashed #cfe0ff;color:var(--muted);display:flex;align-items:center;justify-content:center;font-size:15px}
+
+    /* Feeds */
+    .feeds{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+    .feed h4{font-size:15px;margin-bottom:10px}
+    .alert{
+      padding:12px;border-radius:12px;background:#fff7f7;border:1px solid #ffd2d2;margin-bottom:10px;animation: fadeIn 0.8s ease;
+    }
+    .alert strong{color:var(--danger)}
+
+    /* Sidebar */
+    aside{display:flex;flex-direction:column;gap:15px}
+    .panel h3{font-size:15px;margin-bottom:10px}
+
+    .vehicle{padding:10px;border-radius:12px;background:linear-gradient(180deg,#f8fbff,#ffffff);border:1px solid #dbe9ff;display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+    .veh-id{font-size:15px;font-weight:700}
+    .veh-meta{font-size:12px;color:var(--muted)}
+
+    .analytics{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+    .chart-placeholder{height:90px;border-radius:10px;border:2px dashed #d8e5ff;display:flex;align-items:center;justify-content:center;color:var(--muted)}
+
+    footer{text-align:center;margin-top:20px;color:var(--muted);font-size:14px}
+
+    @media(max-width:1000px){main{grid-template-columns:1fr}.cards{grid-template-columns:repeat(2,1fr)}.feeds{grid-template-columns:1fr}}
+    @media(max-width:600px){.cards{grid-template-columns:1fr}header{flex-direction:column;gap:10px}}
+  </style>
+</head>
+<body>
+<div class="container fade">
+
+  <header>
+    <div class="brand">
+      <div class="logo">RAD</div>
+      <div>
+        <h1>Road Accident Detection</h1>
+        <p class="lead">AI Crash Detection • Live Alerts • Emergency Routing</p>
+      </div>
+    </div>
+    <div class="actions">
+      <div class="btn">Settings</div>
+      <div class="btn primary">Live Monitoring</div>
+    </div>
+  </header>
+
+  <main>
+    <section class="dashboard">
+
+      <!-- Stats Cards -->
+      <div class="cards">
+        <div class="card">
+          <h3>Active Alerts</h3>
+          <div class="stat">4</div>
+          <div class="stat small">Detected just now</div>
+        </div>
+
+        <div class="card">
+          <h3>Ambulances Active</h3>
+          <div class="stat">3</div>
+          <div class="stat small">responding</div>
+        </div>
+
+        <div class="card">
+          <h3>High-Risk Zones</h3>
+          <div class="stat">9</div>
+          <div class="stat small">updated hourly</div>
+        </div>
+      </div>
+
+      <!-- Map Placeholder -->
+      <div class="map-card card">
+        <!-- Using a stable Unsplash image with lazy loading and a fallback -->
+        <picture style="width:93%;height:90%;display:block;border-radius:12px;overflow:hidden;box-shadow:0 6px 18px rgba(90,46,199,0.12)">
+          <source srcset="https://th.bing.com/th/id/R.9febb0c7ef4ff7eab079923a215ea4a6?rik=TPNZ5UTwihvt%2bw&riu=http%3a%2f%2fstatic.demilked.com%2fwp-content%2fuploads%2f2019%2f01%2f5c2dc828893ff-google-maps-off-road-shortcut-coverimage2.jpg&ehk=qSVeLSkfY5Jg48DTrXD8sylsIfMhEFTo3zSu5NKJarE%3d&risl=&pid=ImgRaw&r=0" media="(min-width:600px)">
+          <img src="https://th.bing.com/th/id/R.9febb0c7ef4ff7eab079923a215ea4a6?rik=TPNZ5UTwihvt%2bw&riu=http%3a%2f%2fstatic.demilked.com%2fwp-content%2fuploads%2f2019%2f01%2f5c2dc828893ff-google-maps-off-road-shortcut-coverimage2.jpg&ehk=qSVeLSkfY5Jg48DTrXD8sylsIfMhEFTo3zSu5NKJarE%3d&risl=&pid=ImgRaw&r=0" alt="City traffic snapshot" style="width:100%;height:100%;object-fit:cover;display:block" loading="lazy">
+        </picture>
+      </div>
+
+      <!-- Feeds -->
+      <div class="feeds">
+
+        <div class="feed card">
+          <h4>Recent Accident Alerts</h4>
+
+          <div class="alert">
+            <strong>Major Crash</strong><br>
+            <span style="font-size:13px;color:var(--muted)">Highway 16 • 10:42 AM</span><br>
+            <span style="font-size:13px">Ambulance + Police dispatched</span>
+          </div>
+
+          <div class="alert">
+            <strong>Minor Collision</strong><br>
+            <span style="font-size:13px;color:var(--muted)">Sector 21 • 10:20 AM</span><br>
+            <span style="font-size:13px">Traffic partially diverted</span>
+          </div>
+        </div>
+
+        <div class="feed card">
+          <h4>Camera Feed Summary</h4>
+          <p style="font-size:13px;color:var(--muted)">4 cameras detected abnormal stoppage. 2 cameras flagged unusual movement.</p>
+
+          <div style="display:flex;gap:10px;margin-top:12px">
+            <div class="card" style="flex:1;padding:10px;text-align:center">Cam A<br><span style="font-size:12px;color:var(--muted)">stable</span></div>
+            <div class="card" style="flex:1;padding:10px;text-align:center">Cam B<br><span style="font-size:12px;color:var(--muted)">high risk</span></div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Sidebar -->
+    <aside>
+      <div class="panel card">
+        <h3>Emergency Vehicles</h3>
+
+        <div class="vehicle">
+          <div>
+            <div class="veh-id">AMB-042</div>
+            <div class="veh-meta">ETA 4 mins • 1.8 km</div>
+          </div>
+          <div style="color:var(--accent);font-weight:700">En Route</div>
+        </div>
+
+        <div class="vehicle">
+          <div>
+            <div class="veh-id">AMB-017</div>
+            <div class="veh-meta">ETA 9 mins • 3.7 km</div>
+          </div>
+          <div style="color:var(--muted);font-weight:700">Dispatching</div>
+        </div>
+      </div>
+
+      <div class="panel card">
+        <h3>Traffic Redirection</h3>
+        <p style="font-size:13px;color:var(--muted)">Highway 16 blocked — recommended route: Exit 21 → Bypass Lane → East Loop.</p>
+        <div style="display:flex;gap:10px;margin-top:10px">
+          <div class="btn" style="flex:1;text-align:center">Apply Route</div>
+          <div class="btn primary" style="flex:1;text-align:center">Notify Drivers</div>
+        </div>
+      </div>
+
+      <div class="panel card">
+        <h3>Analytics</h3>
+        <div class="analytics">
+          <div class="chart-placeholder">Hourly Alerts</div>
+          <div class="chart-placeholder">Top Zones</div>
+          <div class="chart-placeholder">Response Time</div>
+          <div class="chart-placeholder">Collision Types</div>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <footer>© Road Accident Detection — Enhanced Frontend (HTML + CSS)</footer>
+  </div>
+</body>
+</html>
